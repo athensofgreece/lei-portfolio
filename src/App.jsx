@@ -149,12 +149,10 @@ const splitList = (value) =>
 function CaseTile({ p, onOpen }) {
   // Keep project screenshots inside the case study dialog; cards remain clean and text-first.
   const tools = splitList(p.tools)
-  const featured = /community/i.test(p.title || '') || /22,000\+?/i.test(p.result || '')
   return (
-    <article className={`tile${featured ? ' is-featured' : ''}`} data-reveal>
+    <article className="tile" data-reveal>
       <button className="tile-go" type="button" aria-label={`Open case study: ${p.title}`} onClick={() => onOpen(p)}>↗</button>
       <div className="t-body">
-        {featured && <span className="tile-featured-label">Featured case</span>}
         <p className="t-client">{p.client}</p>
         <h3>
           <button
@@ -177,6 +175,26 @@ function CaseTile({ p, onOpen }) {
         )}
       </div>
     </article>
+  )
+}
+
+function AnalyticsBars({ title, rows, valueLabel }) {
+  const max = Math.max(...rows.map((row) => row.value), 1)
+  return (
+    <div className="analytics-chart">
+      <h4>{title}</h4>
+      {rows.map((row) => (
+        <div className="analytics-row" key={row.label}>
+          <div className="analytics-row-meta">
+            <span>{row.label}</span>
+            <strong>{row.value.toLocaleString()} {valueLabel}</strong>
+          </div>
+          <div className="analytics-track" aria-label={`${row.label}: ${row.value.toLocaleString()} ${valueLabel}`}>
+            <span style={{ width: `${(row.value / max) * 100}%` }} />
+          </div>
+        </div>
+      ))}
+    </div>
   )
 }
 
@@ -271,6 +289,48 @@ function CaseDialog({ p, onClose }) {
             <p>{p.did}</p>
           </div>
         </div>
+        {p.caseStudy && (
+          <section className="analytics-case" aria-label="Social media analytics findings">
+            <div className="analytics-heading">
+              <p className="analytics-eyebrow">Performance analysis</p>
+              <h4>74 posts. Patterns worth exploring.</h4>
+              <p>{p.caseStudy.summary}</p>
+            </div>
+            <div className="analytics-metrics">
+              {p.caseStudy.metrics.map((metric) => (
+                <div className="analytics-metric" key={metric.label}>
+                  <strong>{metric.value}</strong>
+                  <span>{metric.label}</span>
+                </div>
+              ))}
+            </div>
+            <div className="analytics-chart-grid">
+              <AnalyticsBars title="Average views by format" rows={p.caseStudy.formats} valueLabel="views/post" />
+              <AnalyticsBars title="Average views by topic" rows={p.caseStudy.topics} valueLabel="views/post" />
+            </div>
+            <div className="analytics-standout">
+              <p className="analytics-eyebrow">Standout content</p>
+              <strong>{p.caseStudy.standout.views.toLocaleString()} views</strong>
+              <div className="analytics-standout-stats">
+                <span>{p.caseStudy.standout.interactions.toLocaleString()} interactions</span>
+                <span>{p.caseStudy.standout.follows} net follows</span>
+                <span>{p.caseStudy.standout.followShare}% of post-attributed follows</span>
+              </div>
+              <p>{p.caseStudy.standout.description}</p>
+            </div>
+            <div className="analytics-findings">
+              <div>
+                <h4>What the data suggests</h4>
+                <ul>{p.caseStudy.findings.map((item) => <li key={item}>{item}</li>)}</ul>
+              </div>
+              <div>
+                <h4>Recommended experiments</h4>
+                <ul>{p.caseStudy.recommendations.map((item) => <li key={item}>{item}</li>)}</ul>
+              </div>
+            </div>
+            <p className="analytics-note">{p.caseStudy.limitations}</p>
+          </section>
+        )}
         <p className="dlg-result">{p.result}</p>
         <div className="dlg-foot">
           {tools.length > 0 && (
