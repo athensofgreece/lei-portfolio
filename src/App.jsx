@@ -293,7 +293,7 @@ function CaseDialog({ p, onClose }) {
           <section className="analytics-case" aria-label="Social media analytics findings">
             <div className="analytics-heading">
               <p className="analytics-eyebrow">Performance analysis</p>
-              <h4>74 posts. Patterns worth exploring.</h4>
+              <h4>73 posts with data. Patterns worth exploring.</h4>
               <p>{p.caseStudy.summary}</p>
             </div>
             <div className="analytics-metrics">
