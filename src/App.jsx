@@ -562,7 +562,7 @@ function Portfolio({ content }) {
                 </a>
               </li>
             ))}
-            <li><a href={resumeHref} download={isSocial ? 'Resume_EventsOperations.pdf' : 'Resume_TechnicalAutomation_Updated.pdf'} onClick={() => setMenuOpen(false)}>{resumeLabel}</a></li>
+            <li className="nav-resume"><a href={resumeHref} download={isSocial ? 'Resume_EventsOperations.pdf' : 'Resume_TechnicalAutomation_Updated.pdf'} onClick={() => setMenuOpen(false)}>{resumeLabel}</a></li>
           </ul>
         </div>
       </nav>
@@ -587,7 +587,7 @@ function Portfolio({ content }) {
                 <a className="btn" href="#work" data-track="cta: see work">
                   {isSocial ? 'See my work' : 'See my projects'}
                 </a>
-                <a className="btn" href={resumeHref} download={isSocial ? 'Resume_EventsOperations.pdf' : 'Resume_TechnicalAutomation_Updated.pdf'} data-track="cta: download resume">
+                <a className="btn btn-resume" href={resumeHref} download={isSocial ? 'Resume_EventsOperations.pdf' : 'Resume_TechnicalAutomation_Updated.pdf'} data-track="cta: download resume">
                   Download resume
                 </a>
               </div>
