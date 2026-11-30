@@ -1878,12 +1878,6 @@ footer {
 .journey-company { display: flex; align-items: center; gap: .4rem; color: var(--muted); font-size: .9rem; }
 .journey-copy p { margin-bottom: .8rem; }
 .journey-highlight { padding: .8rem 1rem; border-left: 2px solid var(--accent); background: color-mix(in srgb, var(--accent) 7%, transparent); border-radius: 0 .7rem .7rem 0; color: var(--accent-text); }
-.journey-controls { border-top: 1px solid var(--line); padding-top: 1rem; font: 500 .8rem var(--mono); }
-.journey-muted { color: var(--muted); }
-.journey-arrows, .event-feature-nav { display: flex; gap: .5rem; }
-.journey-arrows button, .event-feature-nav button { width: 2.35rem; height: 2.35rem; display: grid; place-items: center; border-radius: 50%; border: 1px solid var(--line); color: var(--text); background: var(--panel); cursor: pointer; transition: background .2s ease, color .2s ease, border-color .2s ease; }
-.journey-arrows button:hover:not(:disabled), .event-feature-nav button:hover:not(:disabled) { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
-.journey-arrows button:disabled, .event-feature-nav button:disabled { opacity: .35; cursor: not-allowed; }
 .event-explorer { position: relative; }
 .event-stage { display: grid; grid-template-columns: minmax(230px, .72fr) minmax(0, 1.28fr); gap: 1rem; align-items: stretch; }
 .event-index-rail { display: flex; flex-direction: column; gap: .55rem; }
@@ -2342,7 +2336,7 @@ body::after { animation-duration: 38s; animation-direction: alternate-reverse; }
   outline-offset: 3px;
 }
 
-:where(button, .btn, .mode-btn, .menu-toggle, .journey-arrows button, .event-feature-nav button) {
+:where(button, .btn, .mode-btn, .menu-toggle) {
   -webkit-tap-highlight-color: color-mix(in srgb, var(--accent) 20%, transparent);
 }
 
@@ -2358,8 +2352,6 @@ body::after { animation-duration: 38s; animation-direction: alternate-reverse; }
   .menu-toggle,
   .btn,
   .dlg-close,
-  .journey-arrows button,
-  .event-feature-nav button,
   .event-rail-item {
     min-height: 44px;
   }
@@ -2539,8 +2531,6 @@ body::after { animation-duration: 38s; animation-direction: alternate-reverse; }
   backdrop-filter: none;
 }
 .dlg-close { width: 44px; height: 44px; }
-.journey-arrows button,
-.event-feature-nav button { width: 44px; height: 44px; }
 .dlg-tools li,
 .t-tools li {
   font-size: max(.75rem, 12px);
@@ -2557,8 +2547,6 @@ body::after { animation-duration: 38s; animation-direction: alternate-reverse; }
   outline-offset: 3px;
 }
 @media (prefers-reduced-motion: reduce) {
-  .journey-arrows button,
-  .event-feature-nav button,
   .event-rail-item,
   .dlg-close { transition: none; }
 }
@@ -2680,7 +2668,3 @@ body::after { animation-duration: 38s; animation-direction: alternate-reverse; }
 }
 
 
-/* Remove redundant event navigation arrows on mobile */
-@media (max-width: 760px) {
-  .event-feature-nav { display: none; }
-}
