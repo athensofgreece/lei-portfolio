@@ -2530,3 +2530,35 @@ body::after { animation-duration: 38s; animation-direction: alternate-reverse; }
   :root[data-theme='light'] .stats-strip .stats b,
   :root:not([data-theme]) .stats-strip .stats b { font-size: 1.75rem; }
 }
+
+
+/* Phase 1 accessibility and legibility refinements */
+.case-dialog::backdrop {
+  background: rgba(7, 12, 24, .78);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+.dlg-close { width: 44px; height: 44px; }
+.journey-arrows button,
+.event-feature-nav button { width: 44px; height: 44px; }
+.dlg-tools li,
+.t-tools li {
+  font-size: max(.75rem, 12px);
+  border-color: color-mix(in srgb, var(--line) 75%, var(--muted));
+}
+.event-rail-item.is-active {
+  border-width: 2px;
+  border-color: var(--accent);
+  color: var(--text);
+  font-weight: 600;
+}
+:where(a, button, input, select, textarea, [role="button"]):focus-visible {
+  outline: 3px solid var(--accent-text);
+  outline-offset: 3px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .journey-arrows button,
+  .event-feature-nav button,
+  .event-rail-item,
+  .dlg-close { transition: none; }
+}
