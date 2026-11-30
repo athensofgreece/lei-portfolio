@@ -2668,3 +2668,41 @@ body::after { animation-duration: 38s; animation-direction: alternate-reverse; }
 }
 
 
+
+
+/* Hierarchy pass: separate brand, navigation, mode switch, and secondary resume action. */
+@media (min-width: 761px) {
+  .navin { gap: clamp(.65rem, 1.5vw, 1.4rem); }
+  .brand { flex: 0 0 auto; min-width: max-content; }
+  .navin > ul.mobile-menu {
+    flex: 1 1 auto;
+    justify-content: center;
+    gap: clamp(.55rem, 1.2vw, 1rem);
+    min-width: 0;
+  }
+  .navin > ul.mobile-menu a { font-size: clamp(.82rem, .95vw, .92rem); }
+  .navin > ul.mobile-menu .nav-resume { display: none; }
+  .nav-actions { flex: 0 0 auto; gap: .4rem; }
+  .mode-switch { padding: 3px; }
+  .mode-btn { padding: .45rem .7rem; font-size: .8rem; gap: .35rem; }
+}
+
+/* Resume is a useful secondary action, not a third competing pill button. */
+.hero .btn-resume {
+  border: 0;
+  border-radius: 0;
+  padding: .7rem .35rem;
+  background: transparent;
+  color: var(--muted);
+  font-size: .92rem;
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--accent) 45%, transparent);
+  text-underline-offset: .25em;
+}
+.hero .btn-resume:hover { color: var(--accent-text); border-color: transparent; background: transparent; }
+@media (max-width: 980px) and (min-width: 761px) {
+  .navin { gap: .65rem; }
+  .navin > ul.mobile-menu { gap: .55rem; }
+  .navin > ul.mobile-menu a { font-size: .8rem; }
+  .mode-btn { padding-inline: .55rem; }
+}
