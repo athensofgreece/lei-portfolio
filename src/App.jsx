@@ -149,10 +149,12 @@ const splitList = (value) =>
 function CaseTile({ p, onOpen }) {
   // Keep project screenshots inside the case study dialog; cards remain clean and text-first.
   const tools = splitList(p.tools)
+  const featured = /community/i.test(p.title || '') || /22,000\+?/i.test(p.result || '')
   return (
-    <article className="tile" data-reveal>
+    <article className={`tile${featured ? ' is-featured' : ''}`} data-reveal>
       <button className="tile-go" type="button" aria-label={`Open case study: ${p.title}`} onClick={() => onOpen(p)}>↗</button>
       <div className="t-body">
+        {featured && <span className="tile-featured-label">Featured case</span>}
         <p className="t-client">{p.client}</p>
         <h3>
           <button
