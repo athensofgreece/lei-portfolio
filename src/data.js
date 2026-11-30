@@ -38,13 +38,13 @@ export const social = {
       title: "Growing a community's social media",
       client: 'B1G Angono Singles Ministry (CCF Angono), Media Team Volunteer',
       need: 'Understand which content formats and topics reached the community, and use the page’s post-level performance to guide future content decisions.',
-      did: 'Reviewed and categorized 74 exported post records, compared views and interactions by format and topic, examined follower attribution, and summarized findings into content experiments.',
+      did: 'Reviewed 74 exported rows (73 with performance data), compared views and interactions by format and topic, examined follower attribution, and summarized findings into content experiments.',
       tools: 'Google Sheets, Facebook Insights, AI-assisted analysis',
       result: 'Analyzed 73 posts with performance data: 79,776 views, 1,561 interactions, and 103 net follows attributed to posts.',
       caseStudy: {
         summary: 'A post-level review of the page’s exported performance data to identify formats and topics worth testing further.',
         metrics: [
-          { value: '74', label: 'exported post records' },
+          { value: '73', label: 'posts with performance data' },
           { value: '79,776', label: 'views across records with data' },
           { value: '1,561', label: 'interactions' },
           { value: '103', label: 'net follows attributed to posts' },
