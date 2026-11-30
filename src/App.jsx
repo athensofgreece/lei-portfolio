@@ -803,12 +803,7 @@ function Portfolio({ content }) {
                   {currentExperience.highlight && <p className="journey-highlight">{currentExperience.highlight}</p>}
                 </div>
               </div>
-              <div className="journey-controls">
-                  <div className="journey-arrows">
-                  <button type="button" aria-label="Previous experience" disabled={activeExperience === 0} onClick={() => setActiveExperience((i) => Math.max(0, i - 1))}>←</button>
-                  <button type="button" aria-label="Next experience" disabled={activeExperience >= experienceItems.length - 1} onClick={() => setActiveExperience((i) => Math.min(experienceItems.length - 1, i + 1))}>→</button>
-                </div>
-              </div>
+              
             </article>
           )}
         </div>
@@ -841,12 +836,7 @@ function Portfolio({ content }) {
               {currentEvent.description && <p className="event-description">{currentEvent.description}</p>}
               {currentEvent.highlight && <div className="event-impact"><span>MY CONTRIBUTION</span><p>{currentEvent.highlight}</p></div>}
             </div>
-            <div className="event-feature-bottom">
-              <div className="event-feature-nav">
-                <button type="button" aria-label="Previous event" disabled={activeEvent === 0} onClick={() => setActiveEvent((i) => Math.max(0, i - 1))}>←</button>
-                <button type="button" aria-label="Next event" disabled={activeEvent >= eventItems.length - 1} onClick={() => setActiveEvent((i) => Math.min(eventItems.length - 1, i + 1))}>→</button>
-              </div>
-            </div>
+            
           </article>
         </div>
       )}
