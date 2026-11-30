@@ -2678,3 +2678,9 @@ body::after { animation-duration: 38s; animation-direction: alternate-reverse; }
   .event-index-rail { grid-template-columns: 1fr; }
   .event-rail-item { min-height: 62px; }
 }
+
+
+/* Remove redundant event navigation arrows on mobile */
+@media (max-width: 760px) {
+  .event-feature-nav { display: none; }
+}
