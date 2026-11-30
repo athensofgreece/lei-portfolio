@@ -394,6 +394,8 @@ function Portfolio({ content }) {
 
   const isSocial = mode === 'light'
   const d = isSocial ? social : auto
+  const resumeHref = isSocial ? `${BASE}Resume_EventsOperations.pdf` : `${BASE}Resume_TechnicalAutomation_Updated.pdf`
+  const resumeLabel = isSocial ? 'Events & Operations Resume' : 'IT & Technical Resume'
   const initials = profile.name
     .split(/\s+/)
     .filter(Boolean)
@@ -560,6 +562,7 @@ function Portfolio({ content }) {
                 </a>
               </li>
             ))}
+            <li><a href={resumeHref} download={isSocial ? 'Resume_EventsOperations.pdf' : 'Resume_TechnicalAutomation_Updated.pdf'} onClick={() => setMenuOpen(false)}>{resumeLabel}</a></li>
           </ul>
         </div>
       </nav>
@@ -583,6 +586,9 @@ function Portfolio({ content }) {
                 </a>
                 <a className="btn" href="#work" data-track="cta: see work">
                   {isSocial ? 'See my work' : 'See my projects'}
+                </a>
+                <a className="btn" href={resumeHref} download={isSocial ? 'Resume_EventsOperations.pdf' : 'Resume_TechnicalAutomation_Updated.pdf'} data-track="cta: download resume">
+                  Download resume
                 </a>
               </div>
             </div>
