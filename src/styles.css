@@ -2562,3 +2562,42 @@ body::after { animation-duration: 38s; animation-direction: alternate-reverse; }
   .event-rail-item,
   .dlg-close { transition: none; }
 }
+
+
+/* Phase 2 mobile usability: navigation and event explorer */
+@media (max-width: 760px) {
+  nav .navin ul.mobile-menu li a {
+    min-height: 48px;
+    display: flex;
+    align-items: center;
+    padding: .8rem 1rem;
+  }
+  .menu-toggle { width: 44px; height: 44px; }
+  .nav-actions { gap: .5rem; }
+  .event-stage { gap: .9rem; }
+  .event-index-rail {
+    flex-direction: row;
+    display: flex;
+    overflow-x: auto;
+    overflow-y: hidden;
+    gap: .65rem;
+    padding: .15rem .1rem .6rem;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: thin;
+    -webkit-overflow-scrolling: touch;
+  }
+  .event-rail-item {
+    flex: 0 0 min(78%, 280px);
+    min-height: 64px;
+    scroll-snap-align: start;
+  }
+  .event-rail-item:hover,
+  .event-rail-item.is-active { transform: none; }
+  .event-feature { min-height: 280px; }
+}
+@media (max-width: 420px) {
+  .event-rail-item { flex-basis: 82%; }
+  .event-feature { padding: 1.1rem; }
+  .event-feature-content { padding: 1.2rem 0; }
+  .event-feature-bottom { flex-wrap: wrap; align-items: flex-start; }
+}
