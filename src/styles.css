@@ -1871,7 +1871,7 @@ footer {
 .journey-point.is-active .journey-date, .journey-point.is-active .journey-point-title { color: var(--text); }
 .journey-detail { border-radius: 1.2rem; border: 1px solid color-mix(in srgb, var(--accent) 45%, var(--line)); background: linear-gradient(135deg, color-mix(in srgb, var(--accent) 10%, var(--panel)), var(--panel) 65%); padding: clamp(1.2rem, 3vw, 2rem); animation: chapterIn .35s ease both; }
 @keyframes chapterIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
-.journey-detail-top, .journey-controls, .event-feature-top, .event-feature-bottom { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+.journey-detail-top, .event-feature-top, .event-feature-bottom { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
 .journey-date-pill { border: 1px solid var(--line); border-radius: 999px; padding: .25rem .75rem; font-size: .78rem; color: var(--accent-text); }
 .journey-detail-grid { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: 2rem; padding: 1.5rem 0; }
 .journey-detail h3 { font-size: clamp(1.45rem, 3vw, 2.2rem); margin: 0 0 .6rem; }
