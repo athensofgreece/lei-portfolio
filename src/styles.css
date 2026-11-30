@@ -2601,3 +2601,40 @@ body::after { animation-duration: 38s; animation-direction: alternate-reverse; }
   .event-feature-content { padding: 1.2rem 0; }
   .event-feature-bottom { flex-wrap: wrap; align-items: flex-start; }
 }
+
+
+/* Phase 2 refinement: mobile event selector, quieter and cleaner */
+@media (max-width: 760px) {
+  .event-index-rail {
+    gap: .35rem;
+    padding: 0 0 .25rem;
+    scrollbar-width: none;
+  }
+  .event-index-rail::-webkit-scrollbar { display: none; }
+  .event-rail-item {
+    flex: 0 0 auto;
+    width: min(72vw, 240px);
+    min-height: 68px;
+    padding: .7rem .75rem;
+    border: 0;
+    border-bottom: 2px solid transparent;
+    border-radius: .45rem .45rem 0 0;
+    background: transparent;
+    color: var(--muted);
+    box-shadow: none;
+    scroll-snap-align: start;
+  }
+  .event-rail-item:hover,
+  .event-rail-item.is-active {
+    border-color: transparent;
+    border-bottom-color: var(--accent);
+    background: color-mix(in srgb, var(--accent) 5%, transparent);
+    color: var(--text);
+    transform: none;
+  }
+  .event-rail-item.is-active { font-weight: 600; }
+  .event-rail-arrow { opacity: .5; }
+}
+@media (max-width: 420px) {
+  .event-rail-item { width: min(76vw, 240px); }
+}
