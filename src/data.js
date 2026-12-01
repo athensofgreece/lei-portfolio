@@ -12,7 +12,7 @@ export const profile = {
 export const social = {
   badge: 'Open for social media VA work',
   headline: 'Short-form video and social media, handled.',
-  lede: 'I help travel, event, and tech brands scale their presence with high-converting short-form video editing, content strategy, and creative social media management.',
+  lede: 'I help travel, event, and tech brands show up consistently with short-form video, content planning, and social media support.',
   stats: [
     { n: '22,000+', l: 'views on one video edit' },
     { n: '10+', l: 'travel promo videos edited' },
@@ -112,7 +112,7 @@ export const social = {
 export const auto = {
   badge: 'Open to junior web developer roles',
   headline: 'Websites that work. Workflows that run themselves.',
-  lede: "I build and maintain websites today, and I'm training in Zapier, Make, Airtable, Notion, and Google Sheets automation. I'm upfront about where I am, and serious about getting there.",
+  lede: "I build and maintain websites, and I'm developing practical workflow automations with spreadsheets and no-code tools.",
   stats: [
     { n: '4', l: 'websites built and deployed' },
     { n: 'React', l: 'used on a live company site' },
