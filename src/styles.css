@@ -2530,3 +2530,61 @@ body::after { animation-duration: 38s; animation-direction: alternate-reverse; }
   :root[data-theme='light'] .stats-strip .stats b,
   :root:not([data-theme]) .stats-strip .stats b { font-size: 1.75rem; }
 }
+
+
+/* 2026 refinement: unify both modes around a blue editorial identity. */
+:root[data-theme='light'], :root:not([data-theme]) {
+  --bg: #F4F8FD;
+  --panel: #FFFFFF;
+  --line: #D6E2F0;
+  --text: #152B47;
+  --muted: #61758E;
+  --accent: #2867C7;
+  --accent-hover: #184E9F;
+  --on-accent: #FFFFFF;
+  --accent-text: #245CA9;
+  --gold: #7CA8DB;
+  --accent-2: #4A91E8;
+  --orb-a: #BBD5F4;
+  --orb-b: #C5E8F2;
+  --stage-frame: none;
+  --c1: #2867C7;
+  --c2: #73A8EA;
+  --c3: #B8D4F3;
+  --c4: #DCEAF9;
+  --clip-text: #152B47;
+}
+
+/* Less ambient decoration; keep the content and typography in focus. */
+body { background: var(--bg); background-size: auto; }
+body::before, body::after, .nuda-gradient-aurora { display: none !important; }
+.hero-stage .stage-frame { border: 1px solid var(--line); background: transparent; }
+.tile:nth-child(4n + 1) { --tile-bg: #DCEAF9; }
+.tile:nth-child(4n + 2) { --tile-bg: #C8DDF6; }
+.tile:nth-child(4n + 3) { --tile-bg: #E7F0FA; }
+.tile:nth-child(4n + 4) { --tile-bg: #BFD7F2; }
+.tile { border-radius: 18px; box-shadow: none; }
+.tile:hover { box-shadow: none; }
+.tile-go { box-shadow: none; }
+.chip { border-radius: 7px; }
+:root[data-theme='light'] .tile,
+:root:not([data-theme]) .tile { color: #17365D; }
+:root[data-theme='light'] .tile .t-client,
+:root:not([data-theme]) .tile .t-client { color: #2867C7; }
+:root[data-theme='light'] .tile .t-tools li,
+:root:not([data-theme]) .tile .t-tools li { border-color: rgba(25,69,125,.2); }
+
+/* Touch-first sizing and reduced-motion support. */
+button, .btn, a.btn { min-height: 42px; }
+@media (max-width: 820px) {
+  section { padding-block: 2.8rem; }
+  .wrap { padding-inline: 1.15rem; }
+  .tile, .tile:nth-child(n) { grid-column: 1 / -1; min-height: 270px; }
+  .tile.has-media .tile-media { height: clamp(170px, 48vw, 230px); flex-basis: clamp(170px, 48vw, 230px); }
+  .tile-go { width: 44px; height: 44px; }
+  .journey-point, .event-rail-item { min-height: 44px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
