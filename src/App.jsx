@@ -638,10 +638,13 @@ function Portfolio({ content }) {
                 <i /> {d.badge}
               </span>
               <h1>
-                I bring <span className="hl-creative">creativity</span> and{' '}
-                <span className="hl-tech">technology</span> together.
+                {isSocial ? (
+                  <>I create <span className="hl-creative">content that connects</span> and keeps people watching.</>
+                ) : (
+                  <>I build <span className="hl-tech">digital experiences</span> and workflows that make work simpler.</>
+                )}
               </h1>
-              <p className="lede">{HERO_TEXT}</p>
+              <p className="lede">{d.lede}</p>
               <div className="btns">
                 <a className="btn primary" href="#contact" data-track="cta: work with me">
                   Work with me <ArrowRight size={16} aria-hidden="true" />
