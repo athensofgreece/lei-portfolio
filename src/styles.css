@@ -463,6 +463,18 @@ nav ul a:hover { color: var(--text); background-size: 100% 1.5px; }
 .hero .btn svg { transition: transform .2s ease; }
 .hero .btn:hover svg { transform: translateX(3px); }
 
+/* Hero CTA hierarchy: primary action, secondary work link, quiet resume download. */
+.hero .btn-resume {
+  padding: .55rem .25rem;
+  border-color: transparent;
+  background: transparent;
+  color: var(--muted);
+  font-size: .9rem;
+  text-decoration: underline;
+  text-underline-offset: .25em;
+}
+.hero .btn-resume:hover { color: var(--accent-text); border-color: transparent; }
+
 /* One-time, gentle entrance for the hero copy */
 .hero-copy > * { animation: heroRise .7s cubic-bezier(.2, .7, .2, 1) both; }
 .hero-copy > :nth-child(2) { animation-delay: .07s; }
